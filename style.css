@@ -1,0 +1,79 @@
+/* ========================================================
+   ESTILOS CLEAN, IDENTIDADE AMIL & CARROSSEL
+   ======================================================== */
+
+@layer utilities {
+      /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+              width: 8px;
+              height: 6px;
+    }
+      ::-webkit-scrollbar-track {
+                background: #F8FAFC;
+      }
+      ::-webkit-scrollbar-thumb {
+                background: #CBD5E1;
+                border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+                background: #003882;
+      }
+
+    /* Utilitário para ocultar barra de rolagem onde desejado */
+    .scrollbar-none::-webkit-scrollbar {
+              display: none;
+    }
+      .scrollbar-none {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+      }
+}
+
+/* Links limpos com hover suave */
+.clean-link {
+      position: relative;
+}
+
+.clean-link::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #00A3E0;
+      transition: width 0.25s ease;
+}
+
+.clean-link:hover::after {
+      width: 100%;
+}
+
+/* Accordion FAQ */
+.faq-item.active {
+      border-color: #00A3E0;
+      background-color: #FFFFFF;
+      box-shadow: 0 4px 14px rgba(0, 163, 224, 0.1);
+}
+
+.faq-item.active .faq-icon {
+      transform: rotate(45deg);
+      color: #00A3E0;
+}
+
+.faq-item.active .faq-btn {
+      color: #003882;
+}
+
+/* Efeito suave no Carrossel */
+#hospitals-carousel {
+      scroll-behavior: smooth;
+      -webkit-overflow-scrolling: touch;
+}
+
+/* Animação suave */
+.transition-transform {
+      transition-property: transform;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 200ms;
+}
